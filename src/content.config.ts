@@ -19,3 +19,4 @@ const figures = defineCollection({
 });
 
 export const collections = { figures };
+
