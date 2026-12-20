@@ -1,0 +1,73 @@
+import { eras as eraOrder } from '../eras';
+---
+import { getCollection } from 'astro:content';
+
+const figures = (await getCollection('figures')).sort(
+  (a, b) =>
+    a.data.brand.localeCompare(b.data.brand) ||
+    a.data.name.localeCompare(b.data.name)
+);
+const brands = [...new Set(figures.map((f) => f.data.brand))].sort();
+const used = new Set(figures.map((f) => f.data.era));
+const eras = eraOrder.filter((e) => used.has(e));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Figdex</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+      .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+      .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
+      .card[hidden] { display: none; }
+      .meta { color: #666; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Figdex</h1>
+    <p>An unofficial fan catalog of custom minifigures.</p>
+
+    <div class="filters">
+      <label>Brand
+        <select id="brand">
+          <option value="">All</option>
+          {brands.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </label>
+      <label>Era
+        <select id="era">
+          <option value="">All</option>
+          {eras.map((e) => <option value={e}>{e}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <div class="grid">
+      {figures.map((f) => (
+        <a class="card" href={`/figures/${f.id}`} data-brand={f.data.brand} data-era={f.data.era}>
+          <strong>{f.data.name}</strong>
+          <div class="meta">{f.data.brand}{f.data.wave ? ` · ${f.data.wave}` : ''}</div>
+          <div class="meta">{f.data.era} · {f.data.availability}</div>
+        </a>
+      ))}
+    </div>
+
+    <script>
+      const brand = document.querySelector('#brand');
+      const era = document.querySelector('#era');
+      const cards = document.querySelectorAll('.card');
+      function apply() {
+        cards.forEach((c) => {
+          const okBrand = !brand.value || c.dataset.brand === brand.value;
+          const okEra = !era.value || c.dataset.era === era.value;
+          c.hidden = !(okBrand && okEra);
+        });
+      }
+      brand.addEventListener('change', apply);
+      era.addEventListener('change', apply);
+    </script>
+  </body>
+</html>
