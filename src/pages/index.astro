@@ -1,7 +1,6 @@
-import { eras as eraOrder } from '../eras';
-
 ---
 import { getCollection } from 'astro:content';
+import { eras as eraOrder } from '../eras';
 
 const figures = (await getCollection('figures')).sort(
   (a, b) =>
@@ -11,7 +10,6 @@ const figures = (await getCollection('figures')).sort(
 const brands = [...new Set(figures.map((f) => f.data.brand))].sort();
 const used = new Set(figures.map((f) => f.data.era));
 const eras = eraOrder.filter((e) => used.has(e));
-
 ---
 
 <html lang="en">
