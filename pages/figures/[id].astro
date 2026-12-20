@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const figures = await getCollection('figures');
+  return figures.map((figure) => ({
+    params: { id: figure.id },
+    props: { figure },
+  }));
+}
+
+const { figure } = Astro.props;
+const f = figure.data;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{f.name} | Figdex</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+      img { max-width: 100%; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← All figures</a></p>
+    <h1>{f.name}</h1>
+    {f.image && <img src={f.image} alt={f.name} />}
+    <ul>
+      <li>Character: {f.character}</li>
+      <li>Brand: {f.brand}</li>
+      {f.wave && <li>Wave: {f.wave}</li>}
+      <li>Era: {f.era}</li>
+      <li>Availability: {f.availability}</li>
+    </ul>
+    {f.description && <p>{f.description}</p>}
+    {f.sourceUrl && <p><a href={f.sourceUrl}>Source</a></p>}
+    <hr />
+    <small>Figdex is an unofficial fan project and is not affiliated with LEGO or Lucasfilm/Disney.</small>
+  </body>
+</html>
