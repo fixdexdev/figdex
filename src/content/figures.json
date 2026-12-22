@@ -39,6 +39,7 @@
   {"id":"fixed-farmboy-luke-skywalker","name":"Fixed Farmboy","character":"Luke Skywalker","brand":"OBT Bricks","wave":"Wave 3 Extended","type":"Parts","releaseDate":"NA", "eras":[]},
   {"id":"scoundrel-skiff-legs-han-solo","name":"Scoundrel Skiff Legs","character":"Han Solo","brand":"OBT Bricks","wave":"Wave 3 Extended","type":"Parts","releaseDate":"NA", "eras":[]},
   {"id":"scoundrel-legs-2-han-solo","name":"Scoundrel Legs 2","character":"Han Solo","brand":"OBT Bricks","wave":"Wave 3 Extended","type":"Parts","releaseDate":"NA", "eras":[]},
+  {"id":"qui-gone-upgrade-body-qui-gon","name":"Qui-Gone Upgrade Body","character":"Qui Gon ","brand":"OBT Bricks","wave":"Wave 3 Extended","type":"Parts","releaseDate":"NA", "eras":["Episode 1"]},
 
   {"id":"snippy-student-ahsoka-tano","name":"Snippy Student","character":"Ahsoka Tano","brand":"OBT Bricks","wave":"Wave 4","type":"Figure","releaseDate":"NA", "eras":["Clone Wars"]},
   {"id":"snippy-student-ahsoka-tano-alt","name":"Snippy Student","character":"Ahsoka Tano","variant":"Alt","brand":"OBT Bricks","wave":"Wave 4","type":"Figure","releaseDate":"NA", "eras":["Clone Wars"]},
@@ -50,8 +51,18 @@
   {"id":"ventilation-voyager-tey-how-alt-1","name":"Ventilation Voyager","character":"Tey How","variant":"Alt 1","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":[]},
   {"id":"ventilation-voyager-tey-how-alt-2","name":"Ventilation Voyager","character":"Tey How","variant":"Alt 2","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":[]},
   {"id":"trade-tactician-rune-haako","name":"Trade Tactician","character":"Rune Haako","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":["Episode 1"]},
-  {"id":"trade-tactician-rune-haako-alt-1","name":"Trade Tactician","character":"Rune Haako","variant":"Alt 1","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":["Episode 1"]},
-  {"id":"trade-tactician-rune-haako-alt-2","name":"Trade Tactician","character":"Rune Haako","variant":"Alt 2","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":["Episode 1"]},
+  {"id":"trade-tactician-rune-haako-alt-1","name":"Trade Tactician","character":"Rune Haako","variant":"Alt","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":["Episode 1"]},
   {"id":"plotting-politician-palpatine","name":"Plotting Politician","character":"Palpatine","brand":"OBT Bricks","wave":"Wave 5","type":"Figure","releaseDate":"NA", "eras":[]},
-  {"id":"alpha-wolf-arms-plo-koon","name":"Alpha Wolf Arms","character":"Plo Koon","brand":"OBT Bricks","wave":"Wave 5","type":"Parts","releaseDate":"NA", "eras":["Clone Wars"]}
+  {"id":"alpha-wolf-arms-plo-koon","name":"Alpha Wolf Arms","character":"Plo Koon","brand":"OBT Bricks","wave":"Wave 5","type":"Parts","releaseDate":"NA", "eras":["Clone Wars"]},
+
+  {"id":"the-promised-one-kit-fisto","name":"The Promised One","character":"Kit Fisto","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"the-promised-one-kit-fisto-alt-1","name":"The Promised One","character":"Kit Fisto","variant":"Alt 1","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"the-promised-one-kit-fisto-alt-2","name":"The Promised One","character":"Kit Fisto","variant":"Alt 2","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"shadow-regent-mas-amedda","name":"Shadow Regent","character":"Mas Amedda","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"shadow-regent-mas-amedda-alt","name":"Shadow Regent","character":"Mas Amedda","variant":"Alt","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"ancient-archiver-jocosta-nu","name":"Ancient Archiver","character":"Jocosta Nu","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"ancient-archiver-jocosta-nu-alt","name":"Ancient Archiver","character":"Jocosta Nu","variant":"Alt","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"fallen-historian-atris","name":"Fallen Historian","character":"Atris","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":[]},
+  {"id":"betraying-barista-bariss-offee","name":"Betraying Barista","character":"Bariss Offee","brand":"OBT Bricks","wave":"Wave 6","type":"Figure","eras":["Clone Wars"]}
 ]
+ 

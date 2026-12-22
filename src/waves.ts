@@ -8,4 +8,5 @@ export const waves = [
   'Wave 3 Extended',
   'Wave 4',
   'Wave 5',
+  'Wave 6'
 ] as const;
