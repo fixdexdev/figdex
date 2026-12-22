@@ -28,7 +28,7 @@ const img = figureImage(figure.id, f.image);
     </style>
   </head>
   <body>
-    <p><a href="/">← All figures</a></p>
+    <p><a href="/figures">← All figures</a></p>
     <h1>{f.name}{f.variant ? ` (${f.variant})` : ''}</h1>
     {img && <img src={img} alt={f.name} />}
     <div class="tags">

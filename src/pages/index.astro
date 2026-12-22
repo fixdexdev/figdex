@@ -1,109 +1,55 @@
 ---
 import { getCollection } from 'astro:content';
-import { eras as eraOrder } from '../eras';
-import { waves as waveOrder } from '../waves';
-import { figureImage } from '../lib/images';
 
-const figures = (await getCollection('figures')).sort(
-  (a, b) =>
-    a.data.brand.localeCompare(b.data.brand) ||
-    waveOrder.indexOf(a.data.wave) - waveOrder.indexOf(b.data.wave) ||
-    a.data.type.localeCompare(b.data.type) ||
-    a.data.name.localeCompare(b.data.name)
-);
-const brands = [...new Set(figures.map((f) => f.data.brand))].sort();
-const wavesUsed = new Set(figures.map((f) => f.data.wave));
-const waves = waveOrder.filter((w) => wavesUsed.has(w));
-const erasUsed = new Set(figures.flatMap((f) => f.data.eras));
-const eras = eraOrder.filter((e) => erasUsed.has(e));
+const all = await getCollection('figures');
+const figureCount = all.filter((f) => f.data.type === 'Figure').length;
+const partsCount = all.filter((f) => f.data.type === 'Parts').length;
+const brandCount = new Set(all.map((f) => f.data.brand)).size;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Figdex</title>
+    <title>Figdex | The custom minifigure catalog</title>
     <style>
-      body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-      .filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-      .card { display: block; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; }
-      .card:hover { border-color: #888; }
-      .card[hidden] { display: none; }
-      .photo { position: relative; aspect-ratio: 3 / 4; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
-      .photo img { width: 100%; height: 100%; object-fit: contain; }
-      .placeholder { color: #999; font-size: 0.85rem; text-align: center; padding: 1rem; }
-      .badge { position: absolute; top: 0.5rem; left: 0.5rem; background: #222; color: #fff; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; }
-      .info { padding: 0.75rem; }
-      .info strong { display: block; }
-      .meta { color: #666; font-size: 0.85rem; }
-      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0 0; }
-      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; }
+      body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 1rem; }
+      .hero { text-align: center; padding: 4rem 0 2rem; }
+      .hero h1 { font-size: 3rem; margin: 0 0 0.5rem; }
+      .hero p { font-size: 1.2rem; color: #555; max-width: 32rem; margin: 0 auto 1.5rem; }
+      .button { display: inline-block; background: #222; color: #fff; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 999px; font-weight: 600; }
+      .button:hover { background: #444; }
+      .stats { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 2.5rem 0; }
+      .stat { text-align: center; }
+      .stat strong { display: block; font-size: 2rem; }
+      .stat span { color: #666; font-size: 0.9rem; }
+      .about { line-height: 1.6; }
+      footer { margin: 3rem 0 2rem; color: #666; font-size: 0.85rem; border-top: 1px solid #ddd; padding-top: 1rem; }
     </style>
   </head>
   <body>
-    <h1>Figdex</h1>
-    <p>An unofficial fan catalog of custom minifigures.</p>
-
-    <div class="filters">
-      <label>Brand
-        <select id="brand">
-          <option value="">All</option>
-          {brands.map((b) => <option value={b}>{b}</option>)}
-        </select>
-      </label>
-      <label>Wave
-        <select id="wave">
-          <option value="">All</option>
-          {waves.map((w) => <option value={w}>{w}</option>)}
-        </select>
-      </label>
-      <label>Type
-        <select id="type">
-          <option value="">All</option>
-          <option value="Figure">Figure</option>
-          <option value="Parts">Parts</option>
-        </select>
-      </label>
-      <label>Versions
-        <select id="version">
-          <option value="">All</option>
-          <option value="main">Main only</option>
-          <option value="alt">Alts only</option>
-        </select>
-      </label>
-      <label>Era
-        <select id="era">
-          <option value="">All</option>
-          {eras.map((e) => <option value={e}>{e}</option>)}
-        </select>
-      </label>
+    <div class="hero">
+      <h1>Figdex</h1>
+      <p>A catalog of custom minifigures, organized by brand, wave, and era.</p>
+      <a class="button" href="/figures">Browse the catalog</a>
     </div>
 
-    <p class="meta" id="count"></p>
+    <div class="stats">
+      <div class="stat"><strong>{figureCount}</strong><span>Figures</span></div>
+      <div class="stat"><strong>{partsCount}</strong><span>Parts</span></div>
+      <div class="stat"><strong>{brandCount}</strong><span>{brandCount === 1 ? 'Brand' : 'Brands'}</span></div>
+    </div>
 
-    <div class="grid">
-      {figures.map((f) => {
-        const img = figureImage(f.id, f.data.image);
-        return (
-          <a
-            class="card"
-            href={`/figures/${f.id}`}
-            data-brand={f.data.brand}
-            data-wave={f.data.wave}
-            data-type={f.data.type}
-            data-version={f.data.variant ? 'alt' : 'main'}
-            data-eras={f.data.eras.join('|')}
-          >
-            <div class="photo">
-              {img ? (
-                <img src={img} alt={f.data.name} loading="lazy" />
-              ) : (
-                <div class="placeholder">No photo yet</div>
-              )}
-              {f.data.type === 'Parts' && <span class="badge">Parts</span>}
-            </div>
-            <div class="info">
-              <strong>{f.data.name}{f.data.variant ? ` (${f.data.variant})` : ''}</strong>
-              <div class="meta">{f.data.character}</div>
-              
+    <div class="about">
+      <h2>About</h2>
+      <p>
+        Figdex is a fan-made database that collects custom minifigures in one searchable place.
+        Filter by brand, era, and version to find what you're looking for.
+      </p>
+    </div>
+
+    <footer>
+      Figdex is an unofficial fan project and is not affiliated with LEGO or Lucasfilm/Disney.
+    </footer>
+  </body>
+</html>

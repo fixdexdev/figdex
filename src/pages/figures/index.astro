@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import { eras as eraOrder } from '../../eras';
+import { waves as waveOrder } from '../../waves';
+import { figureImage } from '../../lib/images';
+
+const figures = (await getCollection('figures')).sort(
+  (a, b) =>
+    a.data.brand.localeCompare(b.data.brand) ||
+    waveOrder.indexOf(a.data.wave) - waveOrder.indexOf(b.data.wave) ||
+    a.data.type.localeCompare(b.data.type) ||
+    a.data.name.localeCompare(b.data.name)
+);
+const brands = [...new Set(figures.map((f) => f.data.brand))].sort();
+const erasUsed = new Set(figures.flatMap((f) => f.data.eras));
+const eras = eraOrder.filter((e) => erasUsed.has(e));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Catalog | Figdex</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+      .card { display: block; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; }
+      .card:hover { border-color: #888; }
+      .card[hidden] { display: none; }
+      .photo { position: relative; aspect-ratio: 3 / 4; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
+      .photo img { width: 100%; height: 100%; object-fit: contain; }
+      .placeholder { color: #999; font-size: 0.85rem; text-align: center; padding: 1rem; }
+      .badge { position: absolute; top: 0.5rem; left: 0.5rem; background: #222; color: #fff; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; }
+      .info { padding: 0.75rem; }
+      .info strong { display: block; }
+      .meta { color: #666; font-size: 0.85rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0 0; }
+      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← Home</a></p>
+    <h1>Catalog</h1>
+
+    <div class="filters">
+      <label>Brand
+        <select id="brand">
+          <option value="">All</option>
+          {brands.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </label>
+      <label>Type
+        <select id="type">
+          <option value="">All</option>
+          <option value="Figure">Figure</option>
+          <option value="Parts">Parts</option>
+        </select>
+      </label>
+      <label>Versions
+        <select id="version">
+          <option value="">All</option>
+          <option value="main">Main only</option>
+          <option value="alt">Alts only</option>
+        </select>
+      </label>
+      <label>Era
+        <select id="era">
+          <option value="">All</option>
+          {eras.map((e) => <option value={e}>{e}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <p class="meta" id="count"></p>
+
+    <div class="grid">
+      {figures.map((f) => {
+        const img = figureImage(f.id, f.data.image);
+        return (
+          <a
+            class="card"
+            href={`/figures/${f.id}`}
+            data-brand={f.data.brand}
+            data-type={f.data.type}
+            data-version={f.data.variant ? 'alt' : 'main'}
+            data-eras={f.data.eras.join('|')}
+          >
+            <div class="photo">
+              {img ? (
+                <img src={img} alt={f.data.name} loading="lazy" />
+              ) : (
+                <div class="placeholder">No photo yet</div>
+              )}
+              {f.data.type === 'Parts' && <span class="badge">Parts</span>}
+            </div>
+            <div class="info">
+              <strong>{f.data.name}{f.data.variant ? ` (${f.data.variant})` : ''}</strong>
+              <div class="meta">{f.data.character}</div>
+              <div class="meta">{f.data.brand} · {f.data.wave}</div>
+              <div class="tags">
+                {f.data.eras.map((e) => <span class="tag">{e}</span>)}
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <script>
+      const brand = document.querySelector('#brand');
+      const type = document.querySelector('#type');
+      const version = document.querySelector('#version');
+      const era = document.querySelector('#era');
+      const count = document.querySelector('#count');
+      const cards = document.querySelectorAll('.card');
+      function apply() {
+        let shown = 0;
+        cards.forEach((c) => {
+          const cardEras = c.dataset.eras ? c.dataset.eras.split('|') : [];
+          const ok =
+            (!brand.value || c.dataset.brand === brand.value) &&
+            (!type.value || c.dataset.type === type.value) &&
+            (!version.value || c.dataset.version === version.value) &&
+            (!era.value || cardEras.includes(era.value));
+          c.hidden = !ok;
+          if (ok) shown++;
+        });
+        count.textContent = shown + ' of ' + cards.length + ' shown';
+      }
+      [brand, type, version, era].forEach((s) => s.addEventListener('change', apply));
+      apply();
+    </script>
+  </body>
+</html>
