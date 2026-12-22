@@ -1,4 +1,5 @@
 ---
+import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { eras as eraOrder } from '../../eras';
 import { waves as waveOrder } from '../../waves';
@@ -30,143 +31,115 @@ const searchText = (f: (typeof figures)[number]) =>
     .toLowerCase();
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Catalog | Figdex</title>
-    <style>
-      body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-      .search { width: 100%; box-sizing: border-box; font-size: 1.05rem; padding: 0.7rem 1rem; border: 1px solid #bbb; border-radius: 999px; margin-bottom: 1rem; }
-      .filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-      .card { display: block; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; }
-      .card:hover { border-color: #888; }
-      .card[hidden] { display: none; }
-      .photo { position: relative; aspect-ratio: 3 / 4; background: #f0f0f0; display: flex; align-items: center; justify-content: center; }
-      .photo img { width: 100%; height: 100%; object-fit: contain; }
-      .placeholder { color: #999; font-size: 0.85rem; text-align: center; padding: 1rem; }
-      .badge { position: absolute; top: 0.5rem; left: 0.5rem; background: #222; color: #fff; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; }
-      .info { padding: 0.75rem; }
-      .info strong { display: block; }
-      .meta { color: #666; font-size: 0.85rem; }
-      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0 0; }
-      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; }
-      .empty { text-align: center; color: #666; padding: 3rem 0; }
-      .empty[hidden] { display: none; }
-    </style>
-  </head>
-  <body>
-    <p><a href="/">← Home</a></p>
-    <h1>Catalog</h1>
+<Layout title="Catalog | Figdex">
+  <h1>Catalog</h1>
 
-    <input
-      id="search"
-      class="search"
-      type="search"
-      placeholder="Search by name, character, wave, or era..."
-      autocomplete="off"
-    />
+  <input
+    id="search"
+    class="search"
+    type="search"
+    placeholder="Search by name, character, wave, or era..."
+    autocomplete="off"
+  />
 
-    <div class="filters">
-      <label>Brand
-        <select id="brand">
-          <option value="">All</option>
-          {brands.map((b) => <option value={b}>{b}</option>)}
-        </select>
-      </label>
-      <label>Type
-        <select id="type">
-          <option value="">All</option>
-          <option value="Figure">Figure</option>
-          <option value="Parts">Parts</option>
-        </select>
-      </label>
-      <label>Versions
-        <select id="version">
-          <option value="">All</option>
-          <option value="main">Main only</option>
-          <option value="alt">Alts only</option>
-        </select>
-      </label>
-      <label>Era
-        <select id="era">
-          <option value="">All</option>
-          {eras.map((e) => <option value={e}>{e}</option>)}
-        </select>
-      </label>
-    </div>
+  <div class="filters">
+    <label>Brand
+      <select id="brand">
+        <option value="">All</option>
+        {brands.map((b) => <option value={b}>{b}</option>)}
+      </select>
+    </label>
+    <label>Type
+      <select id="type">
+        <option value="">All</option>
+        <option value="Figure">Figure</option>
+        <option value="Parts">Parts</option>
+      </select>
+    </label>
+    <label>Versions
+      <select id="version">
+        <option value="">All</option>
+        <option value="main">Main only</option>
+        <option value="alt">Alts only</option>
+      </select>
+    </label>
+    <label>Era
+      <select id="era">
+        <option value="">All</option>
+        {eras.map((e) => <option value={e}>{e}</option>)}
+      </select>
+    </label>
+  </div>
 
-    <p class="meta" id="count"></p>
+  <p class="meta" id="count"></p>
 
-    <div class="grid">
-      {figures.map((f) => {
-        const img = figureImage(f.id, f.data.image);
-        return (
-          <a
-            class="card"
-            href={`/figures/${f.id}`}
-            data-brand={f.data.brand}
-            data-type={f.data.type}
-            data-version={f.data.variant ? 'alt' : 'main'}
-            data-eras={f.data.eras.join('|')}
-            data-search={searchText(f)}
-          >
-            <div class="photo">
-              {img ? (
-                <img src={img} alt={f.data.name} loading="lazy" />
-              ) : (
-                <div class="placeholder">No photo yet</div>
-              )}
-              {f.data.type === 'Parts' && <span class="badge">Parts</span>}
+  <div class="grid">
+    {figures.map((f) => {
+      const img = figureImage(f.id, f.data.image);
+      return (
+        <a
+          class="card"
+          href={`/figures/${f.id}`}
+          data-brand={f.data.brand}
+          data-type={f.data.type}
+          data-version={f.data.variant ? 'alt' : 'main'}
+          data-eras={f.data.eras.join('|')}
+          data-search={searchText(f)}
+        >
+          <div class="photo">
+            {img ? (
+              <img src={img} alt={f.data.name} loading="lazy" />
+            ) : (
+              <div class="placeholder">No photo yet</div>
+            )}
+            {f.data.type === 'Parts' && <span class="badge">Parts</span>}
+          </div>
+          <div class="info">
+            <strong>{f.data.name}{f.data.variant ? ` (${f.data.variant})` : ''}</strong>
+            <div class="meta">{f.data.character}</div>
+            <div class="meta">{f.data.brand} · {f.data.wave}</div>
+            <div class="tags">
+              {f.data.eras.map((e) => <span class="tag">{e}</span>)}
             </div>
-            <div class="info">
-              <strong>{f.data.name}{f.data.variant ? ` (${f.data.variant})` : ''}</strong>
-              <div class="meta">{f.data.character}</div>
-              <div class="meta">{f.data.brand} · {f.data.wave}</div>
-              <div class="tags">
-                {f.data.eras.map((e) => <span class="tag">{e}</span>)}
-              </div>
-            </div>
-          </a>
-        );
-      })}
-    </div>
+          </div>
+        </a>
+      );
+    })}
+  </div>
 
-    <p class="empty" id="empty" hidden>No matches. Try a different search or clear a filter.</p>
+  <p class="empty" id="empty" hidden>No matches. Try a different search or clear a filter.</p>
 
-    <script>
-      const search = document.querySelector('#search');
-      const brand = document.querySelector('#brand');
-      const type = document.querySelector('#type');
-      const version = document.querySelector('#version');
-      const era = document.querySelector('#era');
-      const count = document.querySelector('#count');
-      const empty = document.querySelector('#empty');
-      const cards = document.querySelectorAll('.card');
+  <script>
+    const search = document.querySelector('#search');
+    const brand = document.querySelector('#brand');
+    const type = document.querySelector('#type');
+    const version = document.querySelector('#version');
+    const era = document.querySelector('#era');
+    const count = document.querySelector('#count');
+    const empty = document.querySelector('#empty');
+    const cards = document.querySelectorAll('.card');
 
-      function apply() {
-        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-        let shown = 0;
-        cards.forEach((c) => {
-          const cardEras = c.dataset.eras ? c.dataset.eras.split('|') : [];
-          const text = c.dataset.search;
-          const ok =
-            words.every((w) => text.includes(w)) &&
-            (!brand.value || c.dataset.brand === brand.value) &&
-            (!type.value || c.dataset.type === type.value) &&
-            (!version.value || c.dataset.version === version.value) &&
-            (!era.value || cardEras.includes(era.value));
-          c.hidden = !ok;
-          if (ok) shown++;
-        });
-        count.textContent = shown + ' of ' + cards.length + ' shown';
-        empty.hidden = shown !== 0;
-      }
+    function apply() {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((c) => {
+        const cardEras = c.dataset.eras ? c.dataset.eras.split('|') : [];
+        const text = c.dataset.search;
+        const ok =
+          words.every((w) => text.includes(w)) &&
+          (!brand.value || c.dataset.brand === brand.value) &&
+          (!type.value || c.dataset.type === type.value) &&
+          (!version.value || c.dataset.version === version.value) &&
+          (!era.value || cardEras.includes(era.value));
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = shown + ' of ' + cards.length + ' shown';
+      empty.hidden = shown !== 0;
+    }
 
-      search.addEventListener('input', apply);
-      [brand, type, version, era].forEach((s) => s.addEventListener('change', apply));
-      apply();
-    </script>
-  </body>
-</html>
+    search.addEventListener('input', apply);
+    [brand, type, version, era].forEach((s) => s.addEventListener('change', apply));
+    apply();
+  </script>
+</Layout>

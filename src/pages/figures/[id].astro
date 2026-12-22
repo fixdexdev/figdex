@@ -1,4 +1,5 @@
 ---
+import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { figureImage } from '../../lib/images';
 
@@ -15,20 +16,9 @@ const f = figure.data;
 const img = figureImage(figure.id, f.image);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{f.name} | Figdex</title>
-    <style>
-      body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
-      img { max-width: 100%; border-radius: 8px; }
-      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
-      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.85rem; }
-    </style>
-  </head>
-  <body>
-    <p><a href="/figures">← All figures</a></p>
+<Layout title={`${f.name} | Figdex`}>
+  <p><a href="/figures">← All figures</a></p>
+  <div class="detail">
     <h1>{f.name}{f.variant ? ` (${f.variant})` : ''}</h1>
     {img && <img src={img} alt={f.name} />}
     <div class="tags">
@@ -43,7 +33,5 @@ const img = figureImage(figure.id, f.image);
     </ul>
     {f.description && <p>{f.description}</p>}
     {f.sourceUrl && <p><a href={f.sourceUrl}>Source</a></p>}
-    <hr />
-    <small>Figdex is an unofficial fan project and is not affiliated with LEGO or Lucasfilm/Disney.</small>
-  </body>
-</html>
+  </div>
+</Layout>
