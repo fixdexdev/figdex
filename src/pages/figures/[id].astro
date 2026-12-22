@@ -27,7 +27,7 @@ const f = figure.data;
   </head>
   <body>
     <p><a href="/">← All figures</a></p>
-    <h1>{f.name}</h1>
+    <h1>{f.name}{f.variant ? ` (${f.variant})` : ''}</h1>
     {f.image && <img src={f.image} alt={f.name} />}
     <div class="tags">
       {f.eras.map((e) => <span class="tag">{e}</span>)}
@@ -35,7 +35,8 @@ const f = figure.data;
     <ul>
       <li>Character: {f.character}</li>
       <li>Brand: {f.brand}</li>
-      {f.wave && <li>Wave: {f.wave}</li>}
+      <li>Wave: {f.wave}</li>
+      <li>Type: {f.type}</li>
       <li>Availability: {f.availability}</li>
     </ul>
     {f.description && <p>{f.description}</p>}
