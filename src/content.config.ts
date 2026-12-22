@@ -14,7 +14,7 @@ const figures = defineCollection({
     type: z.enum(['Figure', 'Parts']),
     variant: z.string().optional(),
     eras: z.array(z.enum(eraList)).default([]),
-    availability: z.enum(['In production', 'Sold out', 'One-off', 'Unknown']),
+    releaseDate: z.string().optional(),
     description: z.string().optional(),
     image: z.string().optional(),
     sourceUrl: z.string().url().optional(),

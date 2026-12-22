@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { figureImage } from '../../lib/images';
 
 export async function getStaticPaths() {
   const figures = await getCollection('figures');
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 
 const { figure } = Astro.props;
 const f = figure.data;
+const img = figureImage(figure.id, f.image);
 ---
 
 <html lang="en">
@@ -28,7 +30,7 @@ const f = figure.data;
   <body>
     <p><a href="/">← All figures</a></p>
     <h1>{f.name}{f.variant ? ` (${f.variant})` : ''}</h1>
-    {f.image && <img src={f.image} alt={f.name} />}
+    {img && <img src={img} alt={f.name} />}
     <div class="tags">
       {f.eras.map((e) => <span class="tag">{e}</span>)}
     </div>
@@ -37,7 +39,7 @@ const f = figure.data;
       <li>Brand: {f.brand}</li>
       <li>Wave: {f.wave}</li>
       <li>Type: {f.type}</li>
-      <li>Availability: {f.availability}</li>
+      <li>Release date: {f.releaseDate ?? 'Unknown'}</li>
     </ul>
     {f.description && <p>{f.description}</p>}
     {f.sourceUrl && <p><a href={f.sourceUrl}>Source</a></p>}
