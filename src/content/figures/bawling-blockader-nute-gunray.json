@@ -3,6 +3,6 @@
   "character": "Nute Gunray",
   "brand": "OBT Bricks",
   "wave": "Wave 1",
-  "era": "Episode 1",
+  "eras": ["Episode 1"],
   "availability": "Unknown"
 }

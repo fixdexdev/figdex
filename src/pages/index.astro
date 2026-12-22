@@ -8,7 +8,7 @@ const figures = (await getCollection('figures')).sort(
     a.data.name.localeCompare(b.data.name)
 );
 const brands = [...new Set(figures.map((f) => f.data.brand))].sort();
-const used = new Set(figures.map((f) => f.data.era));
+const used = new Set(figures.flatMap((f) => f.data.eras));
 const eras = eraOrder.filter((e) => used.has(e));
 ---
 
@@ -24,6 +24,8 @@ const eras = eraOrder.filter((e) => used.has(e));
       .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
       .card[hidden] { display: none; }
       .meta { color: #666; font-size: 0.9rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
     </style>
   </head>
   <body>
@@ -47,10 +49,13 @@ const eras = eraOrder.filter((e) => used.has(e));
 
     <div class="grid">
       {figures.map((f) => (
-        <a class="card" href={`/figures/${f.id}`} data-brand={f.data.brand} data-era={f.data.era}>
+        <a class="card" href={`/figures/${f.id}`} data-brand={f.data.brand} data-eras={f.data.eras.join('|')}>
           <strong>{f.data.name}</strong>
           <div class="meta">{f.data.brand}{f.data.wave ? ` · ${f.data.wave}` : ''}</div>
-          <div class="meta">{f.data.era} · {f.data.availability}</div>
+          <div class="tags">
+            {f.data.eras.map((e) => <span class="tag">{e}</span>)}
+          </div>
+          <div class="meta">{f.data.availability}</div>
         </a>
       ))}
     </div>
@@ -61,8 +66,9 @@ const eras = eraOrder.filter((e) => used.has(e));
       const cards = document.querySelectorAll('.card');
       function apply() {
         cards.forEach((c) => {
+          const cardEras = c.dataset.eras.split('|');
           const okBrand = !brand.value || c.dataset.brand === brand.value;
-          const okEra = !era.value || c.dataset.era === era.value;
+          const okEra = !era.value || cardEras.includes(era.value);
           c.hidden = !(okBrand && okEra);
         });
       }

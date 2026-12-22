@@ -21,17 +21,21 @@ const f = figure.data;
     <style>
       body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
       img { max-width: 100%; border-radius: 8px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.5rem 0; }
+      .tag { background: #eee; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.85rem; }
     </style>
   </head>
   <body>
     <p><a href="/">← All figures</a></p>
     <h1>{f.name}</h1>
     {f.image && <img src={f.image} alt={f.name} />}
+    <div class="tags">
+      {f.eras.map((e) => <span class="tag">{e}</span>)}
+    </div>
     <ul>
       <li>Character: {f.character}</li>
       <li>Brand: {f.brand}</li>
       {f.wave && <li>Wave: {f.wave}</li>}
-      <li>Era: {f.era}</li>
       <li>Availability: {f.availability}</li>
     </ul>
     {f.description && <p>{f.description}</p>}
@@ -40,4 +44,3 @@ const f = figure.data;
     <small>Figdex is an unofficial fan project and is not affiliated with LEGO or Lucasfilm/Disney.</small>
   </body>
 </html>
-
