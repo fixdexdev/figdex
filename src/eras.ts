@@ -1,6 +1,6 @@
 export const eras = [
-  'Kotor',
-  'Sotor',
+  'KOTOR',
+  'SWTOR',
   'Acolyte',
   'Episode 1',
   'Episode 2',
